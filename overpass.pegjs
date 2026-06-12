@@ -53,12 +53,15 @@ csv_field
     / key:tag_key                { return {type: "csv_field_key", key} }
 
 csv_builtin
-    = '"' _ name:csv_builtin_name _ '"' { return name }
-    / name:csv_builtin_name             { return name }
+    = '"' _ name:csv_builtin_complex _ '"' { return name }
+    / '"' _ name:csv_builtin_simple _ '"'  { return name }
+    / name:csv_builtin_simple              { return name }
 
-csv_builtin_name
+csv_builtin_complex
     = "count:nodes" / "count:ways" / "count:relations" / "count:areas"
-    / "id" / "type" / "otype" / "lat" / "lon"
+
+csv_builtin_simple
+    = "id" / "type" / "otype" / "lat" / "lon"
     / "version" / "timestamp" / "changeset" / "uid" / "user" / "count"
 
 popup_config
