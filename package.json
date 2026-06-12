@@ -1,0 +1,36 @@
+{
+  "name": "overpass-parser",
+  "description": "OverpassQL parser with TypeScript AST",
+  "license": "MIT",
+  "repository": "git+https://github.com/b1tw153/overpass-parser.git",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "prepare": "husky",
+    "build": "tsc",
+    "test": "pnpm run test:lint && pnpm run test:style && pnpm run test:vitest",
+    "test:lint": "oxlint .",
+    "test:style": "oxfmt --check .",
+    "test:vitest": "vitest run",
+    "fix:style": "oxfmt --write ."
+  },
+  "devDependencies": {
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.7",
+    "oxfmt": "^0.27.0",
+    "oxlint": "^1.42.0",
+    "peggy": "^3.0.2",
+    "typescript": "^5.1.6",
+    "vitest": "^4.0.18"
+  },
+  "lint-staged": {
+    "**/*": "oxfmt --no-error-on-unmatched-pattern"
+  },
+  "prettier": {
+    "bracketSpacing": false,
+    "trailingComma": "none"
+  },
+  "packageManager": "pnpm@10.28.2+sha512.41872f037ad22f7348e3b1debbaf7e867cfd448f2726d9cf74c08f19507c31d2c8e7a11525b983febc2df640b5438dee6023ebb1f84ed43cc2d654d2bc326264"
+}
